@@ -93,6 +93,7 @@ fun MixerScreen(
     onStartSpectrum: () -> Unit,
     onStopSpectrum: () -> Unit,
     onToggleMaster: (Boolean) -> Unit,
+    onReconnectDsp: () -> Unit,
     onSelectPreset: (DspProfile) -> Unit,
     onSetDeviceDefault: (String, String) -> Unit,
     onRemoveKnownDevice: (String) -> Unit,
@@ -156,6 +157,7 @@ fun MixerScreen(
                     DeviceStatusCard(
                         state = state,
                         onToggleMaster = onToggleMaster,
+                        onReconnectDsp = onReconnectDsp,
                         onOpenDeviceDefaults = { showDeviceDefaultsDialog = true }
                     )
                     PresetSelectorCard(
@@ -206,6 +208,7 @@ fun MixerScreen(
                 DeviceStatusCard(
                     state = state,
                     onToggleMaster = onToggleMaster,
+                    onReconnectDsp = onReconnectDsp,
                     onOpenDeviceDefaults = { showDeviceDefaultsDialog = true }
                 )
 
@@ -330,6 +333,7 @@ fun MixerScreen(
 private fun DeviceStatusCard(
     state: MainUiState,
     onToggleMaster: (Boolean) -> Unit,
+    onReconnectDsp: () -> Unit,
     onOpenDeviceDefaults: () -> Unit
 ) {
     val device = state.activeDevice
@@ -432,9 +436,21 @@ private fun DeviceStatusCard(
                             state.masterEnabled -> StudioColors.EmeraldActive
                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                         },
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
+                    if (state.engineStatus.lastError != null) {
+                        TextButton(
+                            onClick = onReconnectDsp,
+                            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "Reconnect DSP",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
                 }
 
                 Switch(

@@ -132,6 +132,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { app.repository.setMasterEnabled(enabled) }
     }
 
+    fun rebindDspEngine() {
+        app.serviceBridge.engine.rebindActiveSessions()
+        app.serviceBridge.updateProfile(uiState.value.activeProfile)
+        _messages.tryEmit("Reconnected DSP to ${uiState.value.activeDevice.displayName}")
+    }
+
     fun toggleThemeMode() {
         val next = !uiState.value.useDynamicTheme
         viewModelScope.launch { app.repository.setUseDynamicTheme(next) }

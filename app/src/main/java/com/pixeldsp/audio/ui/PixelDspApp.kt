@@ -169,6 +169,7 @@ fun PixelDspApp(viewModel: MainViewModel = viewModel()) {
                     onStartSpectrum = viewModel::startSpectrumAnalyzer,
                     onStopSpectrum = viewModel::stopSpectrumAnalyzer,
                     onToggleMaster = viewModel::setMasterEnabled,
+                    onReconnectDsp = viewModel::rebindDspEngine,
                     onSelectPreset = viewModel::selectPreset,
                     onSetDeviceDefault = viewModel::setDefaultProfileForDevice,
                     onRemoveKnownDevice = viewModel::removeKnownDevice,

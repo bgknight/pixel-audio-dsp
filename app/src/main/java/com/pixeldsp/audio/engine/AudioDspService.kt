@@ -70,15 +70,19 @@ class AudioDspService : LifecycleService() {
                 app.serviceBridge.engine.ensureGlobalMixAttachedIfSelected()
             }
 
-            // Record every connected device and auto-switch to its saved default profile
+            // Record every connected device, rebind DSP to the new route, and auto-switch profile
             launch {
                 app.deviceMonitor.activeDevice.collect { device ->
                     if (isStopping) return@collect
                     app.repository.rememberDevice(device)
                     if (device.deviceKey != lastLoadedDeviceKey) {
+                        val isRouteSwitch = lastLoadedDeviceKey != null
                         lastLoadedDeviceKey = device.deviceKey
                         val profile = app.repository.getProfileForDevice(device.deviceKey)
                         app.serviceBridge.updateProfile(profile)
+                        if (isRouteSwitch) {
+                            app.serviceBridge.engine.rebindActiveSessions()
+                        }
                     }
                 }
             }
