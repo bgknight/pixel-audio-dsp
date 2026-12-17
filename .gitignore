@@ -1,0 +1,40 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Gradle & Kotlin build caches
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local environment & SDK paths (machine-specific)
+local.properties
+
+# Keystores & signing secrets
+*.jks
+*.keystore
+
+# Android Studio / IntelliJ / VS Code
+*.iml
+.idea/
+.vscode/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Logs, memory dumps & OS files
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
+
+# Keep Gradle Wrapper intact for reproducible builds
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
